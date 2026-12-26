@@ -1,0 +1,89 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "StayScape API",
+    "version": "1.0.0",
+    "description": "API documentation for StayScape - Full-Stack Airbnb Clone"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5001/api/v1",
+      "description": "Local Development Server"
+    }
+  ],
+  "paths": {
+    "/auth/register": {
+      "post": {
+        "summary": "Register a new guest or host",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": { "type": "string" },
+                  "password": { "type": "string" },
+                  "firstName": { "type": "string" },
+                  "lastName": { "type": "string" },
+                  "isHost": { "type": "boolean" }
+                },
+                "required": ["email", "password", "firstName", "lastName"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "User created" }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "Login with email and password",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": { "type": "string" },
+                  "password": { "type": "string" }
+                },
+                "required": ["email", "password"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Login successful" }
+        }
+      }
+    },
+    "/listings": {
+      "get": {
+        "summary": "Search and filter published listings",
+        "parameters": [
+          { "name": "destination", "in": "query", "schema": { "type": "string" } },
+          { "name": "checkIn", "in": "query", "schema": { "type": "string" } },
+          { "name": "checkOut", "in": "query", "schema": { "type": "string" } },
+          { "name": "guests", "in": "query", "schema": { "type": "integer" } },
+          { "name": "category", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "List of available listings" }
+        }
+      }
+    },
+    "/bookings/holds": {
+      "post": {
+        "summary": "Create atomic temporary booking hold",
+        "responses": {
+          "201": { "description": "Hold created" },
+          "409": { "description": "Dates conflict" }
+        }
+      }
+    }
+  }
+}

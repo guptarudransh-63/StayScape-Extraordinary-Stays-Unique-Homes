@@ -1,0 +1,19 @@
+node_modules/
+dist/
+coverage/
+
+# Local environment (see backend/.env.example)
+.env
+.env.*
+!.env.example
+
+# Local data
+data/
+backend/uploads/*
+
+# Logs and OS files
+*.log
+.DS_Store
+
+# Undownloaded iCloud originals of rebuilt files
+.icloud-placeholders/
